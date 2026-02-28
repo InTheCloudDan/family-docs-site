@@ -1,0 +1,19 @@
+---
+# Global variables for deploying docs.clancal.com with Ansible
+app_root: /opt/clancal/docs-site
+project_src_path: "{{ playbook_dir }}/.."
+
+# Domain and TLS settings
+docs_domain: docs.clancal.com
+letsencrypt_email: "dob@clancal.com"
+
+# Cloudflare token with DNS edit rights for the zone
+cloudflare_api_token: "<CHANGE_ME>"
+
+# Docs environment (written to {{ app_root }}/app/.env)
+docs_env:
+  ALGOLIA_APP_ID: ""
+  ALGOLIA_INDEX_NAME: "clancal_docs"
+  ALGOLIA_SEARCH_API_KEY: ""
+  DOCS_GTM_ID: "GTM-58GKVDCJ"
+

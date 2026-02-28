@@ -1,0 +1,3 @@
+[web]
+your-vm-ip-or-hostname ansible_user=ubuntu
+

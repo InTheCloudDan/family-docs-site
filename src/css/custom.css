@@ -1,0 +1,151 @@
+/**
+ * ClanCal theme tokens + gentle UI defaults.
+ *
+ * Sources of truth:
+ * - marketing-site/tailwind.config.js
+ * - mobile/src/theme/colors.ts
+ * - marketing-assets/clancal-brand-guide.html
+ */
+
+:root {
+  --ifm-font-family-base: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+
+  /* Primary (ClanCal blue) */
+  --ifm-color-primary: #0080ff;
+  --ifm-color-primary-dark: #0066cc;
+  --ifm-color-primary-darker: #004d99;
+  --ifm-color-primary-darkest: #003366;
+  --ifm-color-primary-light: #3399ff;
+  --ifm-color-primary-lighter: #66b2ff;
+  --ifm-color-primary-lightest: #99ccff;
+
+  /* Secondary accent (ClanCal orange) */
+  --clancal-color-secondary: #ff6600;
+  --clancal-color-secondary-dark: #cc5200;
+  --clancal-color-secondary-light: #ff8433;
+
+  /* Neutrals */
+  --ifm-background-color: #f8f9fa;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-font-color-base: #212529;
+  --ifm-font-color-secondary: #495057;
+
+  --ifm-color-emphasis-100: #f1f3f5;
+  --ifm-color-emphasis-200: #e9ecef;
+  --ifm-color-emphasis-300: #dee2e6;
+  --ifm-color-emphasis-600: #868e96;
+  --ifm-color-emphasis-700: #495057;
+
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: #0066cc;
+
+  /* Soft corners + calm elevation */
+  --ifm-global-radius: 12px;
+  --ifm-global-shadow-lw: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ifm-global-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] {
+  --ifm-background-color: #121212;
+  --ifm-background-surface-color: #1e1e1e;
+  --ifm-font-color-base: #ffffff;
+  --ifm-font-color-secondary: #b0b0b0;
+
+  --ifm-color-primary: #3399ff;
+  --ifm-color-primary-dark: #0080ff;
+  --ifm-color-primary-darker: #0066cc;
+  --ifm-color-primary-darkest: #004d99;
+  --ifm-color-primary-light: #66b2ff;
+  --ifm-color-primary-lighter: #99ccff;
+  --ifm-color-primary-lightest: #cce5ff;
+
+  --ifm-color-emphasis-100: #1e1e1e;
+  --ifm-color-emphasis-200: #2c2c2c;
+  --ifm-color-emphasis-300: #343a40;
+  --ifm-color-emphasis-600: #868e96;
+  --ifm-color-emphasis-700: #adb5bd;
+
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* Navbar/footer feel */
+.navbar {
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+
+@media (min-width: 997px) {
+  /* Prevent the ClanCal brand from shrinking into an ellipsis on desktop widths. */
+  .navbar__brand {
+    flex-shrink: 0;
+    min-width: max-content;
+  }
+
+  .navbar__title {
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  /* Keep navbar labels + dropdown carets on a single line. */
+  .navbar__link {
+    white-space: nowrap;
+  }
+}
+
+.footer {
+  box-shadow: 0 -1px 0 var(--ifm-color-emphasis-200);
+}
+
+/* Secondary buttons use the ClanCal orange accent */
+.button.button--secondary {
+  background: var(--clancal-color-secondary);
+  border-color: var(--clancal-color-secondary);
+  color: #fff;
+}
+
+.button.button--secondary:hover {
+  background: var(--clancal-color-secondary-dark);
+  border-color: var(--clancal-color-secondary-dark);
+  color: #fff;
+}
+
+.button.button--secondary:active {
+  background: var(--clancal-color-secondary-dark);
+  border-color: var(--clancal-color-secondary-dark);
+  color: #fff;
+}
+
+/* A slightly gentler look for in-content cards/admonitions */
+.alert {
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+
+/* Screenshot polish */
+.theme-doc-markdown img {
+  border-radius: 16px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+/* Keep phone screenshots from dominating the page on desktop widths. */
+.theme-doc-markdown img.clancal-phone-screenshot {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 16px auto;
+}
+
+/* Wider screenshots for web UI pages. */
+.theme-doc-markdown img.clancal-web-screenshot {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 16px auto;
+}

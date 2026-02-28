@@ -1,0 +1,13 @@
+services:
+  docs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ALGOLIA_APP_ID: ${ALGOLIA_APP_ID:-YOUR_APP_ID}
+        ALGOLIA_INDEX_NAME: ${ALGOLIA_INDEX_NAME:-clancal_docs}
+        ALGOLIA_SEARCH_API_KEY: ${ALGOLIA_SEARCH_API_KEY:-YOUR_SEARCH_ONLY_API_KEY}
+        DOCS_GTM_ID: ${DOCS_GTM_ID:-GTM-58GKVDCJ}
+    ports:
+      - "127.0.0.1:3001:80"
+    restart: unless-stopped

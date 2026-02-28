@@ -1,0 +1,50 @@
+---
+title: Import events from CSV
+---
+
+If you already have a schedule in a spreadsheet, you can import it into ClanCal with a CSV file.
+
+## What you’ll do
+- Upload a CSV file
+- Import events into your calendar
+- Review the results and fix anything that needs a tweak
+
+## Steps (mobile)
+CSV import is not available in the mobile app yet. Use the web app to import a spreadsheet schedule.
+
+## Steps (web)
+1. Open **Events**.
+2. In **Quick Actions**, select **Import Events from CSV**.
+3. Choose your `.csv` file, then select **Import Events**.
+4. Review the results page and adjust any events that need it.
+
+## CSV format (recommended)
+ClanCal will try to detect your columns automatically. For best results, include a header row and use these column names:
+
+- `title` (required)
+- `date` (recommended)
+- `start_time` (optional)
+- `end_time` (optional)
+- `location` (optional)
+- `description` (optional)
+
+You can also use a single combined column like `datetime` (for example: `2026-03-01 5:30 PM`) instead of separate `date` + `start_time`.
+
+### Example
+You can download a starter template here: [events-import-template.csv](/files/events-import-template.csv).
+
+```csv
+title,date,start_time,end_time,location,description
+Soccer practice,2026-03-01,5:30 PM,6:30 PM,Field 2,Bring water
+Dentist,2026-03-02,9:00 AM,,123 Main St,Arrive 10 minutes early
+All-day trip,2026-03-05,,,,Road trip day
+```
+
+## If it didn’t work
+- Make sure your file is a real `.csv` (not an Excel file).
+- If import fails, try a smaller file (the limit is 5MB).
+- If you’re stuck, email `support@clancal.com` with your CSV attached and a note about what you expected to happen.
+
+## Related
+- [Events overview](/events/overview)
+- [Create an event](/calendar/create-an-event)

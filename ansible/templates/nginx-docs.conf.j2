@@ -1,0 +1,34 @@
+server {
+  listen 80;
+  listen [::]:80;
+  server_name {{ docs_domain }};
+
+  # DNS-01 is used via Certbot's Cloudflare plugin; HTTP-01 location is unnecessary.
+  location / {
+    return 301 https://$host$request_uri;
+  }
+}
+
+server {
+  listen 443 ssl http2;
+  listen [::]:443 ssl http2;
+  server_name {{ docs_domain }};
+
+  ssl_certificate /etc/letsencrypt/live/{{ docs_domain }}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/{{ docs_domain }}/privkey.pem;
+  include /etc/letsencrypt/options-ssl-nginx.conf;
+  ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+  access_log {{ app_root }}/logs/nginx.access.log;
+  error_log {{ app_root }}/logs/nginx.error.log;
+
+  location / {
+    proxy_pass http://127.0.0.1:3001;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+

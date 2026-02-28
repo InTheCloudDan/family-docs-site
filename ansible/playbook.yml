@@ -1,0 +1,129 @@
+---
+- name: Deploy the ClanCal public docs site (docs.clancal.com)
+  hosts: web
+  become: true
+  collections:
+    - ansible.posix
+  vars:
+    docker_service_name: docker
+
+  pre_tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install required packages
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose-plugin
+          - nginx
+          - certbot
+          - python3-certbot-dns-cloudflare
+          - rsync
+        state: present
+
+    - name: Ensure docker service is enabled
+      ansible.builtin.systemd:
+        name: "{{ docker_service_name }}"
+        enabled: true
+        state: started
+
+    - name: Ensure nginx is enabled
+      ansible.builtin.systemd:
+        name: nginx
+        enabled: true
+        state: started
+
+  tasks:
+    - name: Create application directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+      loop:
+        - "{{ app_root }}"
+        - "{{ app_root }}/app"
+        - "{{ app_root }}/logs"
+
+    - name: Synchronize docs-site source to server
+      ansible.posix.synchronize:
+        src: "{{ project_src_path }}/"
+        dest: "{{ app_root }}/app/"
+        delete: true
+        rsync_opts:
+          - "--exclude=.git"
+          - "--exclude=node_modules"
+          - "--exclude=.docusaurus"
+          - "--exclude=build"
+      notify: Restart Docs Compose
+
+    - name: Write docs environment file
+      ansible.builtin.template:
+        src: templates/docs.env.j2
+        dest: "{{ app_root }}/app/.env"
+        mode: "0600"
+      notify: Restart Docs Compose
+
+    - name: Check if Cloudflare credentials already exist for Certbot
+      ansible.builtin.stat:
+        path: /etc/letsencrypt/cloudflare.ini
+      register: cloudflare_ini
+
+    - name: Create Cloudflare credentials for Certbot (only if missing)
+      ansible.builtin.template:
+        src: templates/cloudflare.ini.j2
+        dest: /etc/letsencrypt/cloudflare.ini
+        owner: root
+        group: root
+        mode: "0600"
+      when: not cloudflare_ini.stat.exists
+
+    - name: Obtain TLS certificate via Cloudflare DNS (only if missing)
+      ansible.builtin.command: >
+        certbot certonly --non-interactive --agree-tos
+        --email {{ letsencrypt_email }}
+        --dns-cloudflare
+        --dns-cloudflare-credentials /etc/letsencrypt/cloudflare.ini
+        --dns-cloudflare-propagation-seconds 60
+        -d {{ docs_domain }}
+      args:
+        creates: "/etc/letsencrypt/live/{{ docs_domain }}/fullchain.pem"
+
+    - name: Template Nginx reverse proxy for docs
+      ansible.builtin.template:
+        src: templates/nginx-docs.conf.j2
+        dest: "/etc/nginx/sites-available/{{ docs_domain }}.conf"
+        mode: "0644"
+      notify: Reload Nginx
+
+    - name: Enable Nginx site for docs
+      ansible.builtin.file:
+        src: "/etc/nginx/sites-available/{{ docs_domain }}.conf"
+        dest: "/etc/nginx/sites-enabled/{{ docs_domain }}.conf"
+        state: link
+        force: true
+      notify: Reload Nginx
+
+    - name: Validate Nginx configuration
+      ansible.builtin.command: nginx -t
+      register: nginx_test
+      failed_when: nginx_test.rc != 0
+      changed_when: false
+
+  handlers:
+    - name: Reload Nginx
+      listen: Reload Nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: reloaded
+
+    - name: Restart Docs Compose
+      listen: Restart Docs Compose
+      ansible.builtin.command: docker compose -f {{ app_root }}/app/docker-compose.yml up -d --build
+      args:
+        chdir: "{{ app_root }}/app"
+

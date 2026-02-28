@@ -114,6 +114,13 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Notes',
+      items: [
+        'notes/overview',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Household Management',
       items: [
         'household-management/index',
@@ -133,6 +140,7 @@ const sidebars: SidebarsConfig = {
         'account/profile',
         'account/calendar-management',
         'account/notifications',
+        'account/invitations',
         'account/devices-and-security',
         'account/billing-and-subscriptions',
         'account/delete-account',

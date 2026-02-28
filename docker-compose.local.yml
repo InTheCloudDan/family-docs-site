@@ -8,6 +8,7 @@ services:
     volumes:
       - .:/app
       - node_modules:/app/node_modules
+      - docusaurus_cache:/app/.docusaurus
     environment:
       - ALGOLIA_APP_ID=${ALGOLIA_APP_ID:-YOUR_APP_ID}
       - ALGOLIA_INDEX_NAME=${ALGOLIA_INDEX_NAME:-clancal_docs}
@@ -16,3 +17,4 @@ services:
 
 volumes:
   node_modules:
+  docusaurus_cache:

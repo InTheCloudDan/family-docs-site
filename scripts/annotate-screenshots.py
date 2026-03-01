@@ -160,15 +160,24 @@ def main() -> None:
         (
             "09-groceries-lists.png",
             "09-groceries-lists-callout.png",
-            [Callout((685, 180, 825, 320), kind="ellipse")],
+            [Callout((690, 205, 850, 365), kind="ellipse")],
             None,
         ),
         (
             "10-shop-mode.png",
             "10-shop-mode-callout.png",
             [
-                Callout((40, 255, 1135, 360)),
-                Callout((70, 560, 205, 695), kind="ellipse"),
+                Callout((30, 330, 1140, 430)),
+                Callout((60, 530, 180, 660), kind="ellipse"),
+            ],
+            None,
+        ),
+        (
+            "14-grocery-list-detail.png",
+            "14-grocery-list-detail-callout.png",
+            [
+                Callout((40, 360, 1130, 425)),
+                Callout((930, 2040, 1140, 2250), kind="ellipse"),
             ],
             None,
         ),

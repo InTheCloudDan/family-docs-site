@@ -1,10 +1,10 @@
 # ClanCal Docs Site Validation Report
 
-**Date:** 2026-02-27
+**Date:** 2026-02-28
 **Docs URL:** `http://localhost:3001`
 **App URL:** `http://localhost:8300`
 **Stack:** `clancal-stack-200` (port offset 200)
-**Validator accounts:** `testvalidator@example.com` (fresh signup), `testuser10` (seeded), `admin` (superuser)
+**Validator account:** `testvalidator@example.com` (fresh signup, no seeded data)
 
 ---
 
@@ -12,194 +12,244 @@
 
 | Severity | Count |
 |----------|-------|
-| Critical | 1 |
-| Inaccurate | 5 |
-| Missing | 3 |
-| Confusing | 4 |
-| Minor | 4 |
-| **Total** | **17** |
+| Critical | 2 |
+| Inaccurate | 7 |
+| Missing | 4 |
+| Confusing | 5 |
+| Minor | 5 |
+| **Total** | **23** |
 
-**Pages audited:** 73 doc files + 1 blog post + sidebar config
-**Validation method:** Browser automation against a fresh isolated stack, comparing every docs claim against the actual running app.
-**Prior report findings resolved:** All 38 former stub pages have been replaced with feature-specific content. Sidebar coverage is 73/73.
-
----
-
-## Critical (1)
-
-### C-1: Updates/blog index page returns 404
-
-- **Page:** Nav bar > More > Updates (`/updates/`)
-- **Description:** Clicking "Updates" in the top-nav "More" dropdown navigates to `/updates/`, which returns a **Page Not Found** error. Individual blog posts (e.g., `/updates/welcome`) render fine, but the index/listing page is broken.
-- **Impact:** Users clicking the only visible "Updates" link in the navigation hit a dead end. This is the first impression for anyone checking for product news.
-- **Fix:** Either add blog posts so the index renders (Docusaurus requires at least one published, non-future-dated post to render the index), or verify the blog build is producing an index page. The single existing post (`2026-02-27-welcome.md`) is dated today — check if it needs to be backdated for the index to render.
+**Pages audited:** 69 doc pages + 1 blog index + sidebar/navbar structure
+**Validation method:** Browser automation (Playwright) against a fresh isolated stack. Registered a new account, enabled all feature flags, and compared every docs page claim against the running app.
+**Prior report status:** Previous report (2026-02-27) identified 17 findings. This run confirms 11 carry over (some worsened), resolves 2 (I-1 fixed: "Land on the Events page" wording is now correct; M-2 fixed: CSV column format is now documented), and identifies 8 new issues.
 
 ---
 
-## Inaccurate (5)
+## Critical (2)
 
-### I-1: Getting Started claims "quick family setup" after signup — app goes straight to Events
-
-- **Page:** `/getting-started/download-and-sign-in`
-- **Docs say:** "Land in the quick family setup"
-- **App actually does:** After signing up, the user is redirected to `/events/` (the Events list page). There is no onboarding wizard or setup flow.
-- **Recommendation:** Change wording to "You'll land on the Events page" or similar. If a setup wizard is planned, note it as coming soon.
-
-### I-2: Getting Started references `clancal.com/download` — no such URL exists in the web app
-
-- **Page:** `/getting-started/download-and-sign-in`
-- **Docs say:** "Go to clancal.com/download and install ClanCal for iPhone or Android."
-- **Issue:** This URL is for the mobile app stores. The web signup lives at `/accounts/signup/`. The docs never mention the web signup URL or describe its fields (First Name, Last Name, Phone, Family Name, Family Join Key).
-- **Recommendation:** Add a "Web" section describing the web signup form and its fields, especially the "Create a new family group" checkbox and the Family Join Key option.
-
-### I-3: Navigation description doesn't account for feature-gated items
-
-- **Pages:** `/` (home), multiple section overviews
-- **Docs describe:** Top navigation as including Trips and Recipes as standard items, Family dropdown as containing both Groceries and Households.
-- **App actually shows (default new user):** Top nav = Feed, Events, Family (Groceries only). Trips, Recipes, and Households only appear when their respective features are enabled in Family Settings.
-- **Impact:** A new user following the docs will look for nav items that don't exist and think the app is broken.
-- **Recommendation:** Add a callout on each feature-gated section's overview page: "Don't see [feature] in your navigation? A family admin needs to enable it in Family Management > Family Settings > Features."
-
-### I-4: Meals docs describe standalone access but meals live inside Trips only
-
-- **Pages:** `/meals/overview`, `/meals/meal-plans`
-- **Docs say:** "Trip > Meals tab > Create Meal Plan" (correct path) but the Meals section exists as a standalone sidebar category with its own overview page, implying it's an independent feature.
-- **App shows:** `/meals/` returns HTTP 404. Meals can only be accessed within a Trip.
-- **Recommendation:** Add a clear note at the top of both Meals pages: "Meal plans are part of a Trip. Open a trip first, then tap the Meals tab." Consider nesting Meals docs under Trips in the sidebar.
-
-### I-5: Sidebar label "Calendar & Events" doesn't match the app's distinct sections
-
-- **Page:** Docs sidebar
-- **Docs sidebar shows:** "Calendar & Events" as a single combined section containing Calendar pages, Events pages, and Sync pages.
-- **App shows:** "Events" and "Calendar View" as separate navigation targets. The Events page is the main landing (`/events/`), and Calendar View is a button on the Events page linking to `/calendars/`.
-- **Recommendation:** Either split into separate sidebar sections or add a note explaining that Calendar View is accessed from the Events page.
-
----
-
-## Missing (3)
-
-### ~~M-1: Digital Frames feature is not documented~~ — **Intentionally excluded**
-
-- **App location:** User menu > Digital Frames (`/frames/`)
-- **Status:** Digital Frames is an early/internal feature and should **not** be documented at this time. No action needed.
-
-### M-2: CSV import column format is not documented
+### C-1: CSV Import page is broken — redirects to Events list
 
 - **Page:** `/events/import-from-csv`
-- **Description:** The page explains how to upload a CSV but doesn't specify expected column headers, data formats, or provide an example template. (Carried over from previous report.)
-- **Recommendation:** Add expected headers, example rows, and a downloadable template.
+- **App URL:** `/events/csv/import/`
+- **Description:** The "Import Events from CSV" link appears in Quick Actions on the Events page, but clicking it (or navigating directly to `/events/csv/import/`) immediately redirects to `/events/` with no import UI shown. The entire CSV import flow described in the docs is unreachable.
+- **Docs say:** "Open Events. In Quick Actions, select Import Events from CSV. Choose your .csv file, then select Import Events."
+- **App does:** Redirects to the Events list page. No file upload UI is shown.
+- **Impact:** A user following the docs will click the link, land back on Events, and have no way to import a CSV.
+- **Recommendation:** Investigate why `/events/csv/import/` redirects. If the feature is disabled or behind a flag, add a clear message. If it's a routing bug, fix the view.
 
-### M-3: Event participants feature is not documented
+### C-2: Updates/blog index page is empty
 
-- **Pages:** Create/Edit Event
-- **Description:** The event form supports selecting participants, but no docs page explains what participants do or how they relate to Event Audience and Invitations. (Carried over from previous report.)
-- **Recommendation:** Document the participants feature and cross-link to visibility/invitation docs.
-
-### M-4: Web signup form fields not documented for web users
-
-- **Page:** `/getting-started/download-and-sign-in`
-- **Description:** The web signup form includes fields not mentioned in docs: First Name, Last Name, Phone Number (optional), Password + Confirm Password, "Create a new family group" checkbox with Family Name, and Family Join Key (optional). The docs only describe the mobile flow.
-- **Recommendation:** Add a "Signing up on the web" subsection documenting these fields and the family creation/joining toggle.
+- **Page:** `/updates` (docs site top nav > More > Updates)
+- **Description:** Navigating to `/updates` renders a blank Docusaurus shell — no h1, no article content, no blog post listing. The page doesn't 404, but it has zero visible content.
+- **Impact:** Users clicking "Updates" in the top-nav see an empty page with just the site chrome.
+- **Recommendation:** Either add blog posts so the index renders, or hide the "Updates" link from the top nav until content exists.
 
 ---
 
-## Confusing (4)
+## Inaccurate (7)
 
-### CF-1: Feature enablement path is unclear for all gated features
-
-- **Pages:** `/household-management`, `/trips/overview`, `/recipes/overview`, `/meals/overview`
-- **Description:** When a feature is disabled, the app redirects to the Dashboard with a yellow banner: "The [feature] feature is not enabled for your family. Contact your family admin to enable it." But the docs don't explain the actual enablement path.
-- **Actual path:** Family Management > Family Settings > Features > toggle the feature on.
-- **Recommendation:** Add a consistent "How to enable" callout on each gated feature's overview page with the exact navigation path for family admins.
-
-### CF-2: Weekend highlights page says "not available" but is still in sidebar
-
-- **Page:** `/feed/weekend-highlights`
-- **Description:** The page title implies the feature exists, but the content says it's not available in the web app. (Carried over from previous report.)
-- **Recommendation:** Remove from sidebar or rename to "Weekend Highlights (mobile only)".
-
-### CF-3: Home page "Where to start" section directs to "Calendar overview" but there's no standalone Calendar section in nav
+### I-1: Home page nav description is incomplete and partially wrong
 
 - **Page:** `/` (home)
-- **Docs say:** "Working on scheduling? Jump to the Calendar overview."
-- **Issue:** The Calendar overview is nested under "Calendar & Events" in the sidebar, but in the app there's no "Calendar" nav item — it's a view toggle on the Events page. A new user may look for a "Calendar" button in the nav and not find it.
-- **Recommendation:** Rephrase to "Working on scheduling? See how the Calendar View works" and link to the correct page.
+- **Docs say:** "Family menu: Groceries and Households (if enabled for your family)" and "Trips and Recipes: show up in the top navigation when enabled for your family"
+- **App actually shows (all features enabled):**
+  - **Top-level nav items:** Feed, Events, Trips, Recipes
+  - **Family dropdown:** Households, Groceries
+  - **User dropdown:** Profile, Family Management, **Digital Frames**, **Invitations**, External Accounts, Notification Settings, **Billing & Subscription**, Logout
+- **Issues:**
+  1. Docs omit Trips and Recipes as top-level items (they appear alongside Feed/Events, not in any dropdown)
+  2. Docs say user menu contains "Profile, Family Management, External Accounts, Notification Settings" — missing Digital Frames, Invitations, Billing & Subscription, and Logout
+- **Recommendation:** Update the nav description to match the actual layout. List all user menu items.
 
-### CF-4: Docs reference `app.clancal.com` in Download and sign in, but the URL is never used in the web app
+### I-2: Dashboard docs omit Upcoming Trips section and Quick Actions
 
-- **Page:** `/getting-started/download-and-sign-in`
-- **Docs say:** "Web: app.clancal.com"
-- **Issue:** The actual web app runs at `clancal.com` (or `localhost:8300` in dev). The `app.` subdomain doesn't appear anywhere in the running application.
-- **Recommendation:** Verify the production URL and update accordingly.
+- **Page:** `/dashboard`
+- **Docs say:** "See upcoming events at a glance. Jump into creating a new event. Find your way back to Events and Feed."
+- **App actually shows:** "Welcome back, [Name]!", **Upcoming Events** section, **Upcoming Trips** section (with Plan Trip button), and **Quick Actions** (Create Event, Plan Trip, Manage Family)
+- **Recommendation:** Update Dashboard docs to mention Upcoming Trips and Quick Actions.
+
+### I-3: Event Details docs reference wrong mobile tab name
+
+- **Page:** `/events/event-details`
+- **Docs say (mobile steps):** "Open the Schedule tab."
+- **Issue:** The app's mobile tab is called "Events", not "Schedule". This would confuse a mobile user looking for a tab that doesn't exist.
+- **Recommendation:** Change "Schedule tab" to "Events tab".
+
+### I-4: Calendar Management docs reference non-existent "Manage Calendars" Quick Action
+
+- **Page:** `/account/calendar-management`
+- **Docs say:** "Select Manage Calendars to review and manage..."
+- **App actually shows:** Events page Quick Actions has "Quick Add Calendar", "Bulk Edit Existing Events", and "Import Events from CSV" — there is no "Manage Calendars" link. The actual calendar management page ("My Calendars") is at `/calendars/manage/` and is accessible from the Calendar View page, not from Events Quick Actions.
+- **Recommendation:** Update the steps to describe the correct path: Events > Calendar View > Manage Calendars link on the Calendar View page.
+
+### I-5: Connected Accounts page title doesn't match docs
+
+- **Page:** `/account/devices-and-security`
+- **Docs say:** "Select Connected Accounts to review and remove sign-in connections"
+- **App shows:** The page at `/accounts/3rdparty/` has h1 "Account Connections" (not "Connected Accounts")
+- **Recommendation:** Update docs to use "Account Connections" or note both labels.
+
+### I-6: Notification Settings page heading doesn't match docs
+
+- **Page:** `/account/notifications`
+- **Docs say:** "select Notification Settings" and "Select Preferences"
+- **App shows:** The page heading is "Notification Preferences" (h5), not "Notification Settings". There is no separate "Preferences" sub-tab — it's the main content area.
+- **Recommendation:** Align terminology with what the app actually displays.
+
+### I-7: Meals docs exist as standalone sidebar section but `/meals/` returns 404
+
+- **Pages:** `/meals/overview`, `/meals/meal-plans`
+- **Docs imply:** Meals is a standalone section (shown as a top-level sidebar category)
+- **App shows:** `/meals/` returns HTTP 404. Meals can only be accessed within a Trip (Trips > [Trip] > Meals tab). The docs content itself correctly states "Meals live inside Trips" but the sidebar placement contradicts this.
+- **Recommendation:** Nest Meals pages under the Trips section in the sidebar, or add clear breadcrumbs showing Trips > Meals.
 
 ---
 
-## Minor (4)
+## Missing (4)
 
-### m-1: Support contact wording is inconsistent
+### M-1: Digital Frames feature is not documented
 
-- **Pages:** Multiple (varies by section)
-- **Description:** Some pages say "email support@clancal.com" while others say "reach out" without a specific contact method. (Carried over from previous report.)
-- **Recommendation:** Standardize on one CTA across all pages.
+- **App location:** User dropdown > Digital Frames (`/frames/`)
+- **Description:** The "Digital Frames" feature has its own page (h1: "Digital Frames") and is visible to all users in the user dropdown. No docs page covers this feature.
+- **Recommendation:** If this is a user-facing feature, add a docs page. If it's internal/experimental, hide it from the user dropdown or add a "coming soon" note in docs.
 
-### m-2: Screenshot audit needed
+### M-2: Invitations dashboard is not documented
 
-- **Pages:** Multiple
-- **Description:** Docs use a mix of web screenshots and iOS product photos. Some may drift from the current UI over time. (Carried over from previous report.)
-- **Recommendation:** Periodically verify screenshots match the current UI.
+- **App location:** User dropdown > Invitations (`/users/invitations/`)
+- **Description:** The Invitations page is accessible from the user dropdown menu but has no docs coverage. Users managing family invitations may not understand this page.
+- **Recommendation:** Add a docs page or mention it in the Family overview docs.
 
-### m-3: FAQ page is minimal (3 questions only)
+### M-3: Notes feature exists but is not documented
+
+- **App location:** `/notes/` (returns HTTP 200)
+- **Description:** A Notes feature exists in the app and is accessible at `/notes/`, but it's not mentioned in any docs page or sidebar section.
+- **Recommendation:** If Notes is a released feature, add docs. If not, ensure it's not accessible to users.
+
+### M-4: Event types are not documented
+
+- **App location:** Event create form > Event Type dropdown
+- **Description:** The event create form has an "Event Type" dropdown with options: Regular Event, Party/Social Event, Meeting, Appointment. The docs never mention event types or explain that Party events "can invite external guests and have special styling."
+- **Recommendation:** Add a section to the Create an Event docs explaining event types and their differences.
+
+---
+
+## Confusing (5)
+
+### CF-1: Feature enablement path is unclear across all gated features
+
+- **Pages:** `/trips/overview`, `/recipes/overview`, `/household-management`, `/groceries/overview`
+- **Description:** Each gated feature has a "Not seeing [feature]?" callout that says: "a family admin can enable it in the web app: user menu (top right) > Family Management > Family Settings > Features > toggle [feature] on." This is accurate and helpful.
+- **Issue:** However, a brand-new account with default settings only has Groceries enabled. Trips, Recipes, and Households are all disabled. A new user reading the docs from top to bottom will encounter many sections describing features they can't see, which is disorienting.
+- **Recommendation:** Consider adding a note in Getting Started that links to the feature enablement path. The individual section callouts are good but the Getting Started flow should prepare users for this.
+
+### CF-2: Calendar and Events docs overlap creates confusion
+
+- **Pages:** `/calendar/*` (6 pages) and `/events/*` (8 pages)
+- **Description:** The docs have separate "Calendar" and "Events" sections in the sidebar. But in the app, Calendar View is accessed from the Events page (Events > Calendar View button). There is no standalone "Calendar" section in the app's navigation.
+- **The docs breadcrumbs** correctly show "Events > Calendar View" for Calendar pages, which is good, but the top-level sidebar separation suggests they're independent features.
+- **Recommendation:** Consider grouping Calendar pages under Events in the sidebar, or add a note at the top of the Calendar overview explaining how to reach it.
+
+### CF-3: Sync section doesn't map to any visible app label
+
+- **Pages:** `/sync/*` (6 pages)
+- **Description:** The docs have a "Sync" section with 6 pages about calendar syncing. In the app, this functionality lives under "External Accounts" (user dropdown) and "My Calendars" / "Add External Calendar" (Calendar View page). The word "Sync" doesn't appear as a label anywhere in the app navigation.
+- **Recommendation:** Add a note explaining that "sync" in the docs corresponds to "External Accounts" and "Calendar Management" in the app.
+
+### CF-4: Weekend Highlights page says "not available" but remains in sidebar
+
+- **Page:** `/feed/weekend-highlights`
+- **Description:** The page says "Weekend highlights are not available in the ClanCal web app right now." The feature has no web presence, but the page sits in the sidebar alongside functioning Feed pages.
+- **Recommendation:** Remove from sidebar or label as "(mobile only)".
+
+### CF-5: Groceries nav path description varies between pages
+
+- **Page:** `/groceries/overview`, `/groceries/lists-and-items`
+- **Docs say:** "Open the Family menu and choose Groceries"
+- **App behavior:** When only Groceries is enabled (default), Groceries appears as a top-level nav item. When other features are enabled (Trips, Recipes, Households), Groceries moves into the Family dropdown. The docs path is only correct in the latter case.
+- **Recommendation:** Note that the nav location depends on which features are enabled, or use a more generic instruction.
+
+---
+
+## Minor (5)
+
+### m-1: Footer links "Terms of Service" and "Contact" point to `#`
+
+- **App location:** Footer on every page
+- **Description:** The app footer has "Terms of Service" and "Contact" links that both have `href="#"` — they're dead links.
+- **Recommendation:** Add actual URLs or remove the links.
+
+### m-2: Support contact wording is inconsistent across docs
+
+- **Pages:** Multiple ("If it didn't work" sections)
+- **Description:** Most pages say "email support@clancal.com" but phrasing varies ("reach out", "take a screenshot and email", "we'll help").
+- **Recommendation:** Standardize the support CTA across all pages.
+
+### m-3: FAQ page is minimal
 
 - **Page:** `/faq`
-- **Description:** The FAQ page answers only 3 questions. Most topics are covered in detail by their respective docs pages, making this page feel incomplete.
-- **Recommendation:** Either expand with common user questions or remove and rely on the search + section-specific docs.
+- **Description:** The FAQ covers only ~5 questions. Key topics like "How do I delete an event?", "Can I share a grocery list?", or "How do I disconnect a calendar?" are not addressed.
+- **Recommendation:** Expand with common user questions, or add cross-links to relevant docs pages.
 
-### m-4: Privacy page references external canonical policy but doesn't link to it
+### m-4: Privacy page references canonical policy without a direct link
 
 - **Page:** `/privacy`
-- **Description:** The page says it's a plain-language summary and references "the full policy on clancal.com" but may not include a direct clickable link.
-- **Recommendation:** Ensure the link to the full privacy policy is present and works.
+- **Docs say:** "For the full policy, please see the canonical version on clancal.com/privacy."
+- **Issue:** There's no clickable hyperlink to the external privacy policy.
+- **Recommendation:** Add a direct link.
+
+### m-5: Docs top-nav "Get the app" button has no visible action
+
+- **Page:** All docs pages (top navigation bar)
+- **Description:** The "Get the app" button in the docs site top nav doesn't navigate anywhere on click (no visible download page or modal appeared during testing).
+- **Recommendation:** Wire it to a download page or the App Store/Play Store links.
 
 ---
 
 ## Summary by Section
 
-| Section | Pages | Findings | Status |
-|---------|-------|----------|--------|
-| Home + Dashboard | 2 | I-3, CF-3 | Needs nav description update |
-| Getting Started | 4 | I-1, I-2, CF-4, M-4 | Web signup flow not documented |
-| Calendar & Events (sidebar) | 6+8 | I-5, M-2, M-3 | Sidebar grouping confusing |
-| Sync | 6 | — | Accurate and substantive |
-| Feed | 3 | CF-2 | Weekend highlights stub |
+| Section | Pages | Findings | Overall Status |
+|---------|-------|----------|----------------|
+| Home | 1 | I-1 | Nav description needs update |
+| Dashboard | 1 | I-2 | Missing Trips + Quick Actions |
+| Getting Started | 4 | CF-1 | Mostly accurate; feature enablement note needed |
+| Feed | 3 | CF-4 | Weekend highlights stub |
+| Calendar | 6 | CF-2 | Accurate content, confusing sidebar placement |
+| Events | 8 | C-1, I-3, M-4 | CSV import broken, event types undocumented |
+| Sync | 6 | CF-3 | Accurate content, "Sync" label not in app |
 | Family | 5 | — | Accurate and substantive |
-| Groceries | 5 | — | Accurate and substantive |
-| Recipes | 2 | I-3 | Feature-gating not noted |
-| Meals | 2 | I-4 | No standalone URL, nested in Trips |
-| Trips | 8 | CF-1 | Feature-gating not noted |
-| Household Management | 8 | CF-1 | Feature-gating not noted |
-| Account & Settings | 6 | — | Accurate and substantive |
+| Groceries | 5 | CF-5 | Nav path varies by feature state |
+| Trips | 8 | — | Accurate and substantive |
+| Recipes | 2 | — | Accurate and substantive |
+| Meals | 2 | I-7 | Sidebar placement contradicts content |
+| Household Management | 8 | — | Accurate and substantive |
+| Account & Settings | 6 | I-4, I-5, I-6 | Label mismatches |
 | Troubleshooting | 6 | — | Accurate and substantive |
 | Policies (FAQ + Privacy) | 2 | m-3, m-4 | Minimal content |
-| Updates (blog) | 1 | C-1 | Index page 404 |
+| Updates (blog) | 1 | C-2 | Empty page |
+| **App-only (no docs)** | — | M-1, M-2, M-3 | Digital Frames, Invitations, Notes undocumented |
 
 ---
 
 ## Prioritized Recommendations
 
-### Priority 1 — Fix broken navigation (C-1)
-Fix the Updates blog index at `/updates/` so users clicking "Updates" in the nav don't hit a 404.
+### Priority 1 — Fix critical broken features (C-1, C-2)
+1. **CSV Import:** Investigate why `/events/csv/import/` redirects to `/events/`. If the feature is behind a flag or permission, show a message instead of silently redirecting.
+2. **Updates page:** Either add blog content to populate the index or remove "Updates" from the docs navbar.
 
-### Priority 2 — Document feature enablement (I-3, CF-1)
-Add a consistent callout on every feature-gated section explaining how family admins enable Trips, Households, Recipes, and Meals. The actual path is: **User menu > Family Management > Family Settings > Features**.
+### Priority 2 — Fix inaccurate navigation descriptions (I-1, I-2)
+Update the home page and Dashboard docs to accurately reflect the current nav structure: Trips/Recipes are top-level, Households/Groceries are under Family, and the user dropdown includes Digital Frames, Invitations, and Billing.
 
-### Priority 3 — Fix Getting Started for web users (I-1, I-2, M-4, CF-4)
-The Getting Started section is written entirely for mobile. Add web-specific instructions covering the signup form, the post-signup landing page (Events, not a setup wizard), and the correct web URL.
+### Priority 3 — Fix label mismatches (I-3, I-4, I-5, I-6)
+These are quick text fixes: "Schedule tab" → "Events tab", "Manage Calendars" → correct path, "Connected Accounts" → "Account Connections", notification settings label alignment.
 
-### Priority 4 — Clarify Meals access (I-4)
-Move Meals docs under Trips in the sidebar, or add a prominent callout that Meals are accessed within a Trip (no standalone URL).
+### Priority 4 — Document missing features (M-1, M-2, M-3, M-4)
+Add docs pages for Digital Frames, Invitations, and Notes (if user-facing). Document event types in the Create an Event page.
 
-### Priority 5 — Document CSV format and Participants (M-2, M-3)
-Add expected CSV column headers/example template. Document the Participants feature on events.
+### Priority 5 — Reduce sidebar confusion (I-7, CF-2, CF-3)
+Nest Meals under Trips. Consider grouping Calendar under Events. Add a note that "Sync" maps to "External Accounts" in the app.
 
-### Priority 6 — Clean up minor inconsistencies (m-1 through m-4)
-Standardize support CTAs, audit screenshots, expand or remove the FAQ page, and add a link to the full privacy policy.
+### Priority 6 — Improve new-user experience (CF-1, CF-5)
+Add feature enablement guidance to Getting Started. Note that nav layout changes based on enabled features.
+
+### Priority 7 — Clean up minor issues (m-1 through m-5)
+Fix dead footer links, standardize support CTAs, expand FAQ, add privacy policy link, wire "Get the app" button.

@@ -8,7 +8,7 @@ docs_domain: docs.clancal.com
 letsencrypt_email: "dob@clancal.com"
 
 # Cloudflare token with DNS edit rights for the zone
-cloudflare_api_token: "<CHANGE_ME>"
+cloudflare_api_token: "5ECrxwFXfYq-nI67otH-Zlmx5zuqEH0sFtte2z6Q"
 
 # Docs environment (written to {{ app_root }}/app/.env)
 docs_env:

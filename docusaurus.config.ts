@@ -26,7 +26,7 @@ const DOCS_GTM_ID = envOrDefault('DOCS_GTM_ID', 'GTM-58GKVDCJ');
 const config: Config = {
   title: 'ClanCal Docs',
   tagline: 'A little more calm for family life.',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.png',
 
   url: 'https://docs.clancal.com',
   baseUrl: '/',

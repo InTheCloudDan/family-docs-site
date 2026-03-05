@@ -31,6 +31,7 @@ const sidebars: SidebarsConfig = {
         'events/overview',
         'events/event-details',
         'events/invitations-and-sharing',
+        'events/tentative-dates-and-availability',
         'events/participants',
         'events/create-from-a-picture',
         'events/import-from-csv',

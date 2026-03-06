@@ -11,6 +11,7 @@ const sidebars: SidebarsConfig = {
       label: 'Getting Started',
       items: [
         'getting-started/download-and-sign-in',
+        'getting-started/choose-your-onboarding-path',
         'getting-started/create-or-join-a-family',
         'getting-started/invite-your-people',
         'getting-started/connect-a-calendar',

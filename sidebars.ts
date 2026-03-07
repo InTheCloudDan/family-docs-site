@@ -59,6 +59,7 @@ const sidebars: SidebarsConfig = {
             'sync/google-calendar',
             'sync/apple-calendar',
             'sync/calendar-url-subscriptions',
+            'sync/sports-app-calendars',
             'sync/conflicts-duplicates-and-timezones',
             'sync/troubleshooting',
           ],

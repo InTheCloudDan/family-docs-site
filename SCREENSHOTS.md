@@ -39,6 +39,7 @@ These are the screenshots we should have before shipping the docs:
 - `product-photos/ios/12-trips.png`: A trip detail screen (packing/members/docs actions visible).
 - `product-photos/ios/13-meals.png`: Meal plan detail (schedule grid visible).
 - `product-photos/ios/14-recipes.png`: Recipe list or recipe detail (clean, appetizing).
+- `screenshots/screenshot-trip-meals-tab.png`: Meal plan list for a trip (from trip detail Meals action).
 
 ## Capture + import (how this gets into the docs site)
 

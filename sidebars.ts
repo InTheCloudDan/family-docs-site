@@ -23,6 +23,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'feed/overview',
         'feed/post-a-moment',
+        'feed/weekend-highlights',
       ],
     },
     {
@@ -120,20 +121,6 @@ const sidebars: SidebarsConfig = {
       label: 'Notes',
       items: [
         'notes/overview',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Household Management',
-      items: [
-        'household-management/index',
-        'household-management/households',
-        'household-management/appliances',
-        'household-management/maintenance',
-        'household-management/consumables',
-        'household-management/vehicles',
-        'household-management/projects',
-        'household-management/notifications-and-reminders',
       ],
     },
     {

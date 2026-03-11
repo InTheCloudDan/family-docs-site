@@ -100,6 +100,7 @@ const sidebars: SidebarsConfig = {
         'trips/packing-lists',
         'trips/grocery-lists',
         'trips/trip-calendar',
+        'trips/regional-events-and-specials',
         'trips/documents',
         {
           type: 'category',

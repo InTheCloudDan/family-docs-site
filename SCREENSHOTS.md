@@ -9,6 +9,11 @@ This is the **must-capture** mobile screenshot list for the public ClanCal docs 
 - Theme: Light mode
 - Locale: en-US
 - Data: seeded deterministic local dataset (`seed_product_photos --reset`)
+- Seed expectation: one trip is `OBX Beach Week` with same-day events for capture:
+  `Beach House Check-In`, `Lunch @ Sam & Omie's`, `Jockey's Ridge Sunset Hike`,
+  `Bonfire on the Beach`
+- Seed expectation: the trip detail view is seeded with `gamification_enabled = false`
+  to avoid extra badges/noise in public docs screenshots
 - Polish: no debug banners, no permission modals, no notification banners
 
 ## Public-scope guardrails (do not capture)
@@ -36,7 +41,8 @@ These are the screenshots we should have before shipping the docs:
 ## Tier 2: Next up (nice to have)
 
 - `product-photos/ios/11-household.png`: Property/household (list or detail; no onboarding overlay).
-- `product-photos/ios/12-trips.png`: A trip detail screen (packing/members/docs actions visible).
+- `product-photos/ios/12-trips.png`: `OBX Beach Week` trip detail (packing/members/docs
+  actions visible).
 - `product-photos/ios/13-meals.png`: Meal plan detail (schedule grid visible).
 - `product-photos/ios/14-recipes.png`: Recipe list or recipe detail (clean, appetizing).
 - `screenshots/screenshot-trip-meals-tab.png`: Meal plan list for a trip (from trip detail Meals action).

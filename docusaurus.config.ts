@@ -111,7 +111,6 @@ const config: Config = {
           items: [
             {type: 'doc', docId: 'family/overview', label: 'Family management'},
             {type: 'doc', docId: 'groceries/overview', label: 'Groceries'},
-            {type: 'doc', docId: 'household-management/index', label: 'Households'},
           ],
         },
         {

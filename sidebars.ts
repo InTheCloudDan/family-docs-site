@@ -69,6 +69,15 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Organize',
+      items: [
+        'organize/overview',
+        'organize/family-tasks',
+        'organize/chore-programs',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Family',
       items: [
         'family/overview',

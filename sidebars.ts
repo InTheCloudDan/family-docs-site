@@ -139,6 +139,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'account/profile',
         'account/calendar-management',
+        'account/home-screen-widgets',
         'account/notifications',
         'account/invitations',
         'account/devices-and-security',

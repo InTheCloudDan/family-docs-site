@@ -24,7 +24,7 @@ const ALGOLIA_SEARCH_API_KEY = envOrDefault(
 const DOCS_GTM_ID = envOrDefault('DOCS_GTM_ID', 'GTM-58GKVDCJ');
 
 const config: Config = {
-  title: 'ClanCal Docs',
+  title: 'Fastest Way to Organize Your Family',
   tagline: 'A little more calm for family life.',
   favicon: 'img/favicon.png',
 

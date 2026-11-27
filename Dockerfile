@@ -18,7 +18,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:alpine AS runtime
+FROM nginx:1.30.8-alpine3.24 AS runtime
 
 COPY --from=build /app/build /usr/share/nginx/html
 COPY ./nginx/default.conf /etc/nginx/conf.d/default.conf

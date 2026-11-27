@@ -6,6 +6,9 @@
     - ansible.posix
   vars:
     docker_service_name: docker
+    nginx_keyring_path: /usr/share/keyrings/nginx-archive-keyring.asc
+    nginx_min_version: "1.30.8"
+    nginx_signing_key_fingerprint: "573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62"
 
   pre_tasks:
     - name: Update apt cache
@@ -16,13 +19,73 @@
     - name: Install required packages
       ansible.builtin.apt:
         name:
+          - ca-certificates
           - docker.io
           - docker-compose-plugin
-          - nginx
+          - gnupg2
           - certbot
           - python3-certbot-dns-cloudflare
+          - ubuntu-keyring
           - rsync
         state: present
+
+    - name: Install official Nginx signing key
+      ansible.builtin.get_url:
+        url: https://nginx.org/keys/nginx_signing.key
+        dest: "{{ nginx_keyring_path }}"
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Verify official Nginx signing key fingerprint
+      ansible.builtin.command: >
+        gpg --dry-run --quiet --no-keyring --import
+        --import-options import-show {{ nginx_keyring_path }}
+      register: nginx_key_check
+      changed_when: false
+      failed_when: >
+        nginx_key_check.rc != 0
+        or nginx_signing_key_fingerprint not in
+        ((nginx_key_check.stdout + nginx_key_check.stderr) | regex_replace('\s+', '') | upper)
+
+    - name: Configure official Nginx stable repository
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by={{ nginx_keyring_path }}] https://nginx.org/packages/ubuntu {{ ansible_facts.distribution_release }} nginx"
+        filename: nginx
+        state: present
+        update_cache: true
+
+    - name: Prefer official Nginx packages over distribution packages
+      ansible.builtin.copy:
+        dest: /etc/apt/preferences.d/99nginx
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          Package: *
+          Pin: origin nginx.org
+          Pin-Priority: 900
+
+    - name: Install or upgrade Nginx from official stable repository
+      ansible.builtin.apt:
+        name: nginx
+        state: latest
+        update_cache: true
+
+    - name: Read installed Nginx version
+      ansible.builtin.command: nginx -v
+      register: nginx_version
+      changed_when: false
+
+    - name: Extract installed Nginx version
+      ansible.builtin.set_fact:
+        nginx_installed_version: "{{ nginx_version.stderr | regex_replace('^.*nginx/([0-9.]+).*$','\\1') }}"
+
+    - name: Assert official Nginx stable version is installed
+      ansible.builtin.assert:
+        that:
+          - nginx_installed_version is version(nginx_min_version, '>=')
+        fail_msg: "Expected nginx {{ nginx_min_version }} or newer; got {{ nginx_version.stderr | default(nginx_version.stdout) }}"
 
     - name: Ensure docker service is enabled
       ansible.builtin.systemd:
@@ -96,16 +159,14 @@
     - name: Template Nginx reverse proxy for docs
       ansible.builtin.template:
         src: templates/nginx-docs.conf.j2
-        dest: "/etc/nginx/sites-available/{{ docs_domain }}.conf"
+        dest: "/etc/nginx/conf.d/{{ docs_domain }}.conf"
         mode: "0644"
       notify: Reload Nginx
 
-    - name: Enable Nginx site for docs
+    - name: Disable the legacy docs site link
       ansible.builtin.file:
-        src: "/etc/nginx/sites-available/{{ docs_domain }}.conf"
-        dest: "/etc/nginx/sites-enabled/{{ docs_domain }}.conf"
-        state: link
-        force: true
+        path: "/etc/nginx/sites-enabled/{{ docs_domain }}.conf"
+        state: absent
       notify: Reload Nginx
 
     - name: Validate Nginx configuration

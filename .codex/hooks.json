@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "repo=$(git rev-parse --show-toplevel) && cd \"$repo\" || exit 2; hook=.codex/hooks/stop_typecheck.py; if [ ! -f \"$hook\" ]; then hook=\"$(git rev-parse --path-format=absolute --git-common-dir)/../$hook\"; fi; python3 \"$hook\" npm run typecheck",
+            "statusMessage": "Checking docs site types",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

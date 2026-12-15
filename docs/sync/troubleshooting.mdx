@@ -10,10 +10,10 @@ If a calendar is connected but events are missing or outdated, a few quick check
 - Fix the most common connection issues
 
 ## Steps (mobile)
-1. Open **Events** and check your filters first.
-2. Open the **Profile** tab and tap **Settings** → **Calendar Management**.
-3. Tap **Sync Now**.
-4. Wait a minute, then check **Events** again.
+1. Open **Calendar** → **⋯** → **Filters** and check whether the event is hidden.
+2. Open **Profile** → **Calendar Management** and scroll to **Connected Calendars**.
+3. Tap **Sync** for Google or a URL feed. For iCloud, tap the connection, check which calendars are enabled, and tap **Sync now**.
+4. Wait a moment, then check **Calendar** again.
 
 ## Steps (web)
 1. Go to **Events** and check your filters first (family, calendars, visibility).
@@ -22,14 +22,10 @@ If a calendar is connected but events are missing or outdated, a few quick check
 4. Wait a minute, then check **Events** and **Calendar View** again.
 
 ## Common fixes
-- **Calendar URL won’t connect:** make sure the link starts with `http://` or `https://` and does not require a login.
-- **Apple Calendar looks stale:** open the ClanCal iOS app and confirm calendar access is allowed in iOS Settings.
-- **Google Calendar connected, but events are missing:** try disconnecting and reconnecting, or connect the specific calendar you need using a calendar URL.
-- **After disconnecting, old events still show:** disconnect removes future synced events only; past synced events remain for historical reference.
-
-## If it didn’t work
-- If you see duplicates, follow the steps in the conflicts and duplicates guide.
-- If you’re stuck, take a screenshot of your Account Connections page and email `support@clancal.com` with the page URL.
+- For a URL feed, use the original subscription link. The mobile app accepts `webcal://` and converts it to `https://`. A page that requires a login will not work.
+- For Google, check the account you selected. Mobile sign-in connects the primary calendar. To add another calendar, use its [subscription link](/sync/calendar-url-subscriptions).
+- If you see duplicate events, [compare your connections](/sync/conflicts-duplicates-and-timezones) before removing one.
+- For help, email `support@clancal.com` with the provider name and the error message. Hide private calendar details and subscription links.
 
 ## Related
 - [Conflicts, duplicates, and time zones](/sync/conflicts-duplicates-and-timezones)

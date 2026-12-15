@@ -98,6 +98,34 @@
 
 .footer {
   box-shadow: 0 -1px 0 var(--ifm-color-emphasis-200);
+  font-size: 0.875rem;
+  padding-block: 1.25rem 0.875rem;
+}
+
+.footer .footer__links {
+  margin-bottom: 0.75rem;
+}
+
+.footer .footer__col {
+  margin-bottom: 0.75rem;
+}
+
+.footer .footer__title {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer .footer__item {
+  margin-top: 0.25rem;
+}
+
+.footer .footer__link-item {
+  line-height: 1.35;
+}
+
+.footer .footer__copyright {
+  font-size: 0.8125rem;
+  margin-top: 0.75rem;
 }
 
 /* Secondary buttons use the ClanCal orange accent */

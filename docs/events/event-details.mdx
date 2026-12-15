@@ -16,39 +16,37 @@ Event details are where the “what/when/where” lives. It also has a few small
 - Open sharing actions like **Share Dates** and **View Availability**
 - Review household participation for confirmed events
 - See nearby restaurant suggestions on sports events with a location
+- Understand how event colors are resolved
 
-## Steps (mobile)
-1. Open the **Events** tab.
+## Steps
+1. Open **Calendar**.
 2. Tap the event.
 3. Review details and set a reminder if you want one.
 4. If shown, open links in the event description for forms, tickets, or more details.
 5. If shown, use map/location actions or nearby restaurant suggestions.
-6. For confirmed events, open **⋯** and use **Invite Households** (organizer only).
-7. In **Household Participation**, check accepted and pending households. If your household is invited, you can accept or decline from this section.
+6. For confirmed events, open **⋯** and use available invite actions if you are the organizer.
+7. In participation sections, check accepted and pending invitees. If your group is invited, you can accept or decline from this section.
 8. If shown, check **Owner** to confirm who the event belongs to and **Source** for the connected calendar/provider.
+9. If shown, verify the event color matches your expected source (event override, calendar override, or ownership fallback).
+
+## Event color resolution
+- **Event Color** set directly on an event has highest priority.
+- If no event override is set, ClanCal uses the source calendar color override when available.
+- If neither override exists, ClanCal falls back to ownership/member color logic.
 
 <img
   className="clancal-phone-screenshot"
-  src="/img/screenshots/product-photos/ios/05-event-detail.png"
-  alt="Event details (add a reminder)"
+  src="/img/screenshots/product-photos/ios/06-event-detail.png"
+  alt="Dentist appointment showing the time, location, owner, source calendar, and Household Participation"
   loading="lazy"
 />
 
-## Steps (web)
-1. Go to **Events**.
-2. Find your event:
-   - Use the list, or
-   - Select **Calendar View** to browse by day
-3. Select the event to open details.
-4. Review the basics (date/time, location, notes). All-day events show **All Day** instead of a time range.
-5. In **Reminder**, choose a reminder time (or use the recommended one).
-6. If available, review owner/source details to confirm the event attribution.
-
 ## If it didn’t work
 - Double-check your internet connection and try again.
-- If you can’t find the event, check your filters (web) or pull down to refresh (mobile).
+- If you can’t find the event, check your filters or pull down to refresh.
+- If the event color looks wrong, open the event and reset **Event Color** to automatic, then check the calendar’s override in **Calendar management**.
 - Nearby restaurants only appear for sports calendar events that include location data.
-- If you’re stuck, take a screenshot and email `support@clancal.com` with the page URL.
+- If you still need help, [report the problem](/troubleshooting/report-a-problem). Hide private details in screenshots.
 
 ## Related
 - [Calendar overview](/calendar/overview)

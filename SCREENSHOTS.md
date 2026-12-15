@@ -1,58 +1,60 @@
-# ClanCal Docs: Mobile Screenshot Matrix (Public)
+# ClanCal Docs: Combination Screenshot Matrix (Public)
 
-This is the **must-capture** mobile screenshot list for the public ClanCal docs site.
+This is the must-capture mobile screenshot list for the public docs site. The
+default product experience is the Combination mobile app.
 
-## Baseline (keep consistent)
+## Baseline
 
-- Platform: iOS (Detox) first
-- Device: iPhone simulator (latest available)
+- Platform: iOS Detox first
+- Device: iPhone simulator
 - Theme: Light mode
 - Locale: en-US
-- Data: seeded deterministic local dataset (`seed_product_photos --reset`)
-- Seed expectation: one trip is `OBX Beach Week` with same-day events for capture:
-  `Beach House Check-In`, `Lunch @ Sam & Omie's`, `Jockey's Ridge Sunset Hike`,
-  `Bonfire on the Beach`
-- Seed expectation: the trip detail view is seeded with `gamification_enabled = false`
-  to avoid extra badges/noise in public docs screenshots
-- Polish: no debug banners, no permission modals, no notification banners
+- Data: deterministic local dataset from `seed_product_photos --reset`
+- Seed expectation: default user is `mom@productphotos.local`
+- Seed expectation: visible Combination tabs are Today, Calendar, To-Dos, Groups,
+  and Profile
+- Seed expectation: Recipes are reachable from Groups, and Meals are reachable
+  from the seeded `OBX 2026 Trip`
+- Polish: no debug banners, permission modals, notification banners, Digital
+  Frames, Charter, admin, or internal-only surfaces
 
-## Public-scope guardrails (do not capture)
+## Capture checklist
 
-- **Digital Frames** (any screen, setup, device list, provisioning code, etc.)
-- **Charter** content (captain/booking flows, UI, screenshots)
-- Internal/experimental screens, feature-flag UIs, admin tools, or infrastructure runbooks
+This is a capture plan. Only publish images that match the current controls and show a successful load. Keep the current guide text-only when a clean capture is unavailable. The previous Calendar, To-Dos, Groups, Profile and grocery detail captures need replacement before reuse.
 
-## Tier 1: Required for launch (mobile-first onboarding + core flows)
+For each published image, check the screen and example data, describe the relevant controls in the alt text, and review the built guide on phone and desktop. Never include invitation codes, private calendar URLs, or real household data.
 
-These are the screenshots we should have before shipping the docs:
+## Target screens
 
-0. `product-photos/ios/00-login.png`: Login screen (no personal data entered).
-1. `product-photos/ios/01-schedule.png`: Schedule list with seeded “Showcase Tuesday” events visible.
-2. `product-photos/ios/02-feed.png`: Feed with a couple of seeded moments.
-3. `product-photos/ios/03-family.png`: Family dashboard **without** any Frames section visible.
-4. `product-photos/ios/04-profile.png`: Profile screen (entry point to settings).
-5. `product-photos/ios/05-event-detail.png`: Event detail for a seeded event (shows time + person).
-6. `product-photos/ios/06-create-event.png`: Create Event form (title/fields visible).
-7. `product-photos/ios/07-invite-members.png`: Invite Members screen (share/invite code UI).
-8. `product-photos/ios/08-calendar-connections.png`: External Calendars screen (connect button visible).
-9. `product-photos/ios/09-groceries-lists.png`: Groceries lists (at least one list).
-10. `product-photos/ios/10-shop-mode.png`: Shop Mode / consolidated list with items.
+0. `product-photos/ios/00-login.png`: Login screen.
+1. `product-photos/ios/01-today.png`: Today tab with seeded events/tasks/lists.
+2. `product-photos/ios/02-calendar.png`: Calendar tab.
+3. `product-photos/ios/03-todos.png`: To-Dos tab overview.
+4. `product-photos/ios/04-groups.png`: Groups tab, including Trips and Recipes entry points.
+5. `product-photos/ios/05-profile.png`: Profile tab.
+6. `product-photos/ios/06-event-detail.png`: Seeded event detail.
+7. `product-photos/ios/07-create-event.png`: Create Event form.
+8. `product-photos/ios/08-groceries-lists.png`: To-Dos lists view with grocery lists.
+9. `product-photos/ios/09-grocery-list-detail.png`: Grocery list detail.
+10. `product-photos/ios/10-recipes.png`: Recipes list from Groups.
+11. `product-photos/ios/11-trips.png`: Trips list from Groups.
+12. `product-photos/ios/12-trip-detail.png`: Seeded trip detail.
+13. `product-photos/ios/13-trip-members.png`: Trip members.
+14. `product-photos/ios/14-trip-packing.png`: Trip packing list.
+15. `product-photos/ios/15-trip-groceries.png`: Trip grocery list.
+16. `product-photos/ios/16-trip-meals.png`: Trip Meals screen.
+17. `product-photos/ios/17-meal-plan-detail.png`: Meal plan detail.
+18. `product-photos/ios/18-manage-members.png`: Group member management.
+19. `product-photos/ios/19-add-child-tap-plus.png`: Children section before adding a child.
+20. `product-photos/ios/20-add-child-form.png`: Add Child form.
 
-## Tier 2: Next up (nice to have)
+## Capture + Import
 
-- `product-photos/ios/11-household.png`: Property/household (list or detail; no onboarding overlay).
-- `product-photos/ios/12-trips.png`: `OBX Beach Week` trip detail (packing/members/docs
-  actions visible).
-- `product-photos/ios/13-meals.png`: Meal plan detail (schedule grid visible).
-- `product-photos/ios/14-recipes.png`: Recipe list or recipe detail (clean, appetizing).
-- `screenshots/screenshot-trip-meals-tab.png`: Meal plan list for a trip (from trip detail Meals action).
-
-## Capture + import (how this gets into the docs site)
-
-1. Capture via Detox (recommended): `mobile` → `npm run screenshots:ios`
-2. Copy final PNGs into: `marketing-assets/product-photos/ios/`
-3. (Optional) Generate public-friendly callouts/redactions:
-   - `docs-site` → `.venv/bin/python scripts/annotate-screenshots.py`
-   - Outputs to: `marketing-assets/product-photos/ios/annotated/`
-4. Add the new files to the docs allowlist: `docs-site/scripts/asset-allowlist.json`
-5. Sync into the Docusaurus build: `docs-site` → `npm run sync:assets`
+1. Start/reset the local backend and seed data:
+   `web-backend` -> `python manage.py seed_product_photos --reset`
+2. Set E2E_EMAIL and E2E_PASSWORD for the local seed account and capture via Detox:
+   `mobile` -> `npm run screenshots:ios`
+3. Copy final PNGs into `marketing-assets/product-photos/ios/`.
+4. Add any new files to `docs-site/scripts/asset-allowlist.json`.
+5. Sync into Docusaurus:
+   `docs-site` -> `npm run sync:assets`
